@@ -19,6 +19,7 @@ from wpr.providers.intelx import IntelX
 from wpr.providers.leakix import Leakix
 from wpr.providers.mobileappstores import MobileAppStores
 from wpr.providers.napalmftpindexer import NapalmFtpIndexer
+from wpr.providers.netapi import NetAPI
 from wpr.providers.pgpusers import PgpUsers
 from wpr.providers.proxynovacomb import ProxyNovaComb
 from wpr.providers.qualys_sslscan import QualysSslScan
@@ -28,7 +29,6 @@ from wpr.providers.shodan_cpe_cve import ShodanCpeCve
 from wpr.providers.shodan_ip import ShodanIP
 from wpr.providers.softwareheritage import SoftwareHeritage
 from wpr.providers.swaggerhub import SwaggerHub
-from wpr.providers.threatminer import ThreatMiner
 from wpr.providers.viewdns import ViewDNS
 from wpr.providers.waybackmachine import WaybackMachine
 from wpr.providers.whois import Whois
@@ -94,12 +94,14 @@ def gather_data(domain: str, name_server: str | None, req_timeout: int, api_keys
             print_data_gathering_progress(provider)
             provider_data = handle_provider_call(provider, req_timeout)
             providers_data.append((provider, provider_data))
-    ## THREATMINER
-    for ip in ips_all:
-        provider = ThreatMiner(ip)
-        print_data_gathering_progress(provider)
-        provider_data = handle_provider_call(provider, req_timeout)
-        providers_data.append((provider, provider_data))
+    ## NETAPI
+    api_key = api_keys.get("netapi", None)
+    if api_key is not None:
+        for ip in ips_v4:
+            provider = NetAPI(api_key, ip)
+            print_data_gathering_progress(provider)
+            provider_data = handle_provider_call(provider, req_timeout)
+            providers_data.append((provider, provider_data))
     ## GOOGLE DORK
     api_key = api_keys.get("serp", "")
     for ip in ips_all:

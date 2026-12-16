@@ -46,6 +46,8 @@ intelx=xxx
 grayhatwarfare=xxx 
 ;See https://viewdns.info/api/
 viewdns=xxx
+;See https://netapi.com/help/api/#json-api
+netapi=xxx
 ;See https://dnsdumpster.com/developer/
 dnsdumpster=xxx
 ;See https://docs.leakix.net/docs/api/authentication/
